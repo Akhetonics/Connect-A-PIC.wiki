@@ -13,9 +13,10 @@
   - Support basic operations like selection, grouping, and movement of components with intuitive UI elements such as brushes.
 
 ## **Phase 3: Scripting Language Development**
-### **Objective:** Develop a scripting language or a secure parsing mechanism to convert Nazca code into a safe, non-Python format.
+### **Objective:** Develop a scripting language or a secure parsing mechanism to nest a Nazca-code equivalent in our shareable component PCK files
 - **Tasks:**
   - Research and define requirements for a custom scripting language or a parser that can safely convert Nazca code, minimizing security risks from embedded malicious code.
+  - implement a way so that the Nazca-PDK can be exported properly while the data is retrieved from the components directly
 
 ## **Phase 4: Marketplace for Photonic Components**
 ### **Objective:** Enable users to share and discover photonic components through a community-driven marketplace.
