@@ -29,7 +29,7 @@
   - Develop a module for entering and storing fabrication parameters from different fabs.
   - Implement functionality to automatically adjust calculations based on the selected fab's parameters.
 
-## **Phase 6: Direct Fabrication Integration**
+## **Phase 6: (Optional, if possible) Direct Fabrication Integration**
 ### **Objective:** Establish a direct link to a fabrication facility for seamless design-to-production workflow.
 - **Tasks:**
   - Explore partnerships with fabrication facilities to enable direct submission of designs for production.
