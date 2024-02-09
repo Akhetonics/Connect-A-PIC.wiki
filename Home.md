@@ -50,6 +50,7 @@
 - **Tasks:**
   - Implement functionality for running Nazca code in a secure Docker container environment.
   - Develop a feature for directly exporting the output to GDS files, streamlining the design-to-export process.
+  - implementing feature to export electrical routing as well for like heaters
 
 ## **Phase 10: User Interface and Experience Improvements**
 ### **Objective:** Refine the user interface and experience for simplicity, efficiency, and ease of use.
