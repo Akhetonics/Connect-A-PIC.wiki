@@ -10,7 +10,7 @@ Your ideas, feedback, and contributions are invaluable to Connect-A-PIC. Here's 
 
 - **[Roadmap](https://github.com/Akhetonics/Connect-A-PIC/wiki/Roadmap):** Check out where Connect-A-PIC is heading. Your insights on our planned features and improvements are highly encouraged!
 
-- **Contributing:** Contributions of all kinds are welcome - code, documentation, or design suggestions. Start by checking our [Contribution Guidelines](https://github.com/Akhetonics/Connect-A-PIC/CONTRIBUTING.md).
+- **Contributing:** Contributions of all kinds are welcome - code, documentation, or design suggestions. Start by checking our [Contribution Guidelines](https://github.com/Akhetonics/Connect-A-PIC/wiki/CONTRIBUTING).
 
 ## Roadmap and Future Plans
 
