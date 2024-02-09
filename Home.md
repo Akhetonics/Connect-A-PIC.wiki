@@ -22,7 +22,7 @@ Stay tuned for tutorials and guides designed to make working with Connect-A-PIC 
 
 ## Get Started
 
-Ready to contribute or learn more? Check out our [Getting Started Guide](https://github.com/Akhetonics/Connect-A-PIC/README.md) and dive into the world of photonic integrated circuits.
+Ready to contribute or learn more? Check out our [Getting Started Guide](https://github.com/Akhetonics/Connect-A-PIC/blob/main/README.md) and dive into the world of photonic integrated circuits.
 
 We're excited to have you in our community. Together, we can shape the future of photonics!
 
