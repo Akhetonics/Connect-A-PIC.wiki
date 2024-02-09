@@ -34,6 +34,7 @@
 - **Tasks:**
   - Explore partnerships with fabrication facilities to enable direct submission of designs for production.
   - Integrate a system for tracking and managing fabrication orders within the tool.
+  - all Chips that will be designed using Connect-A-PIC have to be merged into a waver. Therefore we will need a merging tool so that the "whole-waver GDS II file" can be shipped to the FAB
 
 ## **Phase 7: Gamification and Learning**
 ### **Objective:** Introduce gamification elements to educate users on photonics through progressive challenges.
