@@ -1,12 +1,88 @@
+## MVVM Architecture Explanation
+
+### Overview
+The Model-View-ViewModel (MVVM) pattern is crucial in this project to ensure a clear separation of concerns, making the application easier to test, maintain, and extend. It organizes the codebase in a way that separates the user interface logic from the business logic, which is particularly beneficial for complex Godot projects.
+
+### Components of MVVM
+- **Model**: Handles the business logic and data handling without UI logic. Key components include `GridManager`, `ComponentFactory`, and `ExternalPortManager`.
+- **ViewModel**: Provides a bridge between the Model and the View, encapsulating the presentation logic and state of the view. It interacts with the Model via commands and is responsible for managing the response to user inputs.
+- **View**: Represents the UI layer, responsible for displaying the user interface and capturing user interactions. It binds to the ViewModel to send and receive updates.
+- **Commands**: Encapsulates user actions as objects, which allows for command merging, undo operations, and transactional behavior. Managed by `CommandFactory`.
+
+### Benefits of Using MVVM
+- **Separation of Concerns**: Separates the user interface from the business logic.
+- **Enhanced Testability**: Facilitates unit testing of the business logic without the UI.
+- **Improved Maintainability**: Makes the system easier to extend and maintain.
+
+### Mermaid Diagram of MVVM Pattern
+The following diagram illustrates the interactions between the MVVM components in our project:
+
 ``` mermaid
-stateDiagram-v2
-    [*] --> CreateComponent
-    CreateComponent --> CmpFactory.CreateComponent
-    CmpFactory.CreateComponent --> CmpMover.PlaceInGrid
-    CmpMover.PlaceInGrid --> GridViewModel.OnComponentPlacedOnTile
-    GridViewModel.OnComponentPlacedOnTile --> GridView.ComponentCreated
-    GridView.ComponentCreated --> new_ComponentViewModel
-    new_ComponentViewModel --> ComponentModel.SliderValueChanged
-    ComponentModel.SliderValueChanged --> CreateComponentView
+graph LR
+    subgraph Model
+        GM[GameManager]
+        GridMgr[GridManager]
+        CF[ComponentFactory]
+        CM[ComponentMover]
+        EPM[ExternalPortManager]
+        CRM[ComponentRotator]
+        SM[SelectionManager]
+        TM[TileManager]
+        EP[ExternalPortManager]
+    end
+
+    subgraph ViewModel
+        GVM[GridViewModel]
+        TVM[ToolViewModel]
+        CVM[ComponentViewModel]
+    end
+
+    subgraph View
+        GV[GridView]
+        CV[ComponentView]
+        TB[ToolBox]
+    end
+
+    subgraph Commands
+        ComF[CommandFactory]
+        MCC[MoveComponentCommand]
+        SOLC[SwitchOnLightCommand]
+        CCC[CreateComponentCommand]
+    end
+
+    GM --> CF
+    GM --> ComF
+    GM --> GVM
+    GVM --> GV
+    GV -.-> GVM
+    GVM --> MCC
+    GVM --> CCC
+    GVM --> SOLC
+    GV --> TB
+    TB --> TVM
+    TVM --> CV
+    CV --> CVM
+    CVM -.-> CV
+    CVM --> ComF
+    ComF --> MCC
+    ComF --> CCC
+    ComF --> SOLC
+    MCC --> GridMgr
+    CCC --> CF
+    SOLC -.-> GridMgr
+    GridMgr --> TM
+    GridMgr --> CM
+    GridMgr --> EPM
+    GridMgr --> CRM
+
+    classDef model fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef view fill:#ccf,stroke:#333,stroke-width:2px;
+    classDef viewModel fill:#cfc,stroke:#333,stroke-width:2px;
+    classDef commands fill:#fcf,stroke:#333,stroke-width:2px;
+
+    class GM,CF,GridMgr,CM,EPM,CRM,SM,TM,EP model;
+    class GV,CV,TB view;
+    class GVM,TVM,CVM viewModel;
+    class ComF,MCC,SOLC,CCC commands;
+
 ```
-[![](https://mermaid.ink/img/pako:eNptkm9rwjAQxr_KLb5RGDq2MUGcTF0Lgw2F7mVfmDWnBtKkXBOHSr_7oql_KsubhOd-d3nuuD3LjEA2YDvULlepBn-stAphRgIJEqSNzDAE3saZNQRTJVFbaMVxNIle6tDEOC04bUPe1GhLRilfofXQf-6PT1g0fYThcBLHo1Eg6w-gFT3F0ygO2IqMK2DiSqmxLE_IPgR9lU-e_wgOc0fZmpfYMHmwuXOEsdOZlUbDh94YH21AVaprQ4nlZJHaoalOUHs9WMxnyTf0zMFjuQjyTWvdwpS2XfCtMlx0Lvau--pmhNziPxTAsTa8gsbfkHOmLoxctgN25zmnVKMAQMGpKcDtUGoD81mo02nCzdnUbC3WCQG8Tqtuper0rM7TPVzsnuVIOZfCL9jRZcrsGnNM2cA_BS65UzZlqa48yp01yVZnbGDJ4T1zhfBe3iVfEc9PIgrpN_Ar7Oxxdas_z2LbYQ?type=png)](https://mermaid.live/edit#pako:eNptkm9rwjAQxr_KLb5RGDq2MUGcTF0Lgw2F7mVfmDWnBtKkXBOHSr_7oql_KsubhOd-d3nuuD3LjEA2YDvULlepBn-stAphRgIJEqSNzDAE3saZNQRTJVFbaMVxNIle6tDEOC04bUPe1GhLRilfofXQf-6PT1g0fYThcBLHo1Eg6w-gFT3F0ygO2IqMK2DiSqmxLE_IPgR9lU-e_wgOc0fZmpfYMHmwuXOEsdOZlUbDh94YH21AVaprQ4nlZJHaoalOUHs9WMxnyTf0zMFjuQjyTWvdwpS2XfCtMlx0Lvau--pmhNziPxTAsTa8gsbfkHOmLoxctgN25zmnVKMAQMGpKcDtUGoD81mo02nCzdnUbC3WCQG8Tqtuper0rM7TPVzsnuVIOZfCL9jRZcrsGnNM2cA_BS65UzZlqa48yp01yVZnbGDJ4T1zhfBe3iVfEc9PIgrpN_Ar7Oxxdas_z2LbYQ)
