@@ -1,4 +1,5 @@
-``` stateDiagram-v2
+``` mermaid
+stateDiagram-v2
     [*] --> CreateComponent
     CreateComponent --> CmpFactory.CreateComponent
     CmpFactory.CreateComponent --> CmpMover.PlaceInGrid
