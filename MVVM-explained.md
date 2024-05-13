@@ -1,5 +1,4 @@
-
-stateDiagram-v2
+``` stateDiagram-v2
     [*] --> CreateComponent
     CreateComponent --> CmpFactory.CreateComponent
     CmpFactory.CreateComponent --> CmpMover.PlaceInGrid
@@ -8,4 +7,5 @@ stateDiagram-v2
     GridView.ComponentCreated --> new_ComponentViewModel
     new_ComponentViewModel --> ComponentModel.SliderValueChanged
     ComponentModel.SliderValueChanged --> CreateComponentView
+```
 [![](https://mermaid.ink/img/pako:eNptkm9rwjAQxr_KLb5RGDq2MUGcTF0Lgw2F7mVfmDWnBtKkXBOHSr_7oql_KsubhOd-d3nuuD3LjEA2YDvULlepBn-stAphRgIJEqSNzDAE3saZNQRTJVFbaMVxNIle6tDEOC04bUPe1GhLRilfofXQf-6PT1g0fYThcBLHo1Eg6w-gFT3F0ygO2IqMK2DiSqmxLE_IPgR9lU-e_wgOc0fZmpfYMHmwuXOEsdOZlUbDh94YH21AVaprQ4nlZJHaoalOUHs9WMxnyTf0zMFjuQjyTWvdwpS2XfCtMlx0Lvau--pmhNziPxTAsTa8gsbfkHOmLoxctgN25zmnVKMAQMGpKcDtUGoD81mo02nCzdnUbC3WCQG8Tqtuper0rM7TPVzsnuVIOZfCL9jRZcrsGnNM2cA_BS65UzZlqa48yp01yVZnbGDJ4T1zhfBe3iVfEc9PIgrpN_Ar7Oxxdas_z2LbYQ?type=png)](https://mermaid.live/edit#pako:eNptkm9rwjAQxr_KLb5RGDq2MUGcTF0Lgw2F7mVfmDWnBtKkXBOHSr_7oql_KsubhOd-d3nuuD3LjEA2YDvULlepBn-stAphRgIJEqSNzDAE3saZNQRTJVFbaMVxNIle6tDEOC04bUPe1GhLRilfofXQf-6PT1g0fYThcBLHo1Eg6w-gFT3F0ygO2IqMK2DiSqmxLE_IPgR9lU-e_wgOc0fZmpfYMHmwuXOEsdOZlUbDh94YH21AVaprQ4nlZJHaoalOUHs9WMxnyTf0zMFjuQjyTWvdwpS2XfCtMlx0Lvau--pmhNziPxTAsTa8gsbfkHOmLoxctgN25zmnVKMAQMGpKcDtUGoD81mo02nCzdnUbC3WCQG8Tqtuper0rM7TPVzsnuVIOZfCL9jRZcrsGnNM2cA_BS65UzZlqa48yp01yVZnbGDJ4T1zhfBe3iVfEc9PIgrpN_Ar7Oxxdas_z2LbYQ)
