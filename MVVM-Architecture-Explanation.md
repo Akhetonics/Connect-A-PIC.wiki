@@ -1,5 +1,3 @@
-## MVVM Architecture Explanation
-
 ### Overview
 The Model-View-ViewModel (MVVM) pattern is crucial in this project to ensure a clear separation of concerns, making the application easier to test, maintain, and extend. It organizes the codebase in a way that separates the user interface logic from the business logic, which is particularly beneficial for complex Godot projects.
 
