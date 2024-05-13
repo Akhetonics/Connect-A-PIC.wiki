@@ -15,8 +15,8 @@ The Model-View-ViewModel (MVVM) pattern is crucial in this project to ensure a c
 ### Mermaid Diagram of MVVM Pattern
 The following diagram illustrates the interactions between the MVVM components in our project:
 
-``` mermaid
-graph LR
+```mermaid
+graph TB
     subgraph Model
         GM[GameManager]
         GridMgr[GridManager]
@@ -48,9 +48,14 @@ graph LR
         CCC[CreateComponentCommand]
     end
 
-    GM --> CF
-    GM --> ComF
-    GM --> GVM
+    GM -->|Provides| CF
+    GM -->|Provides| ComF
+    GM -->|Provides| GVM
+    GM -->|Provides| GV
+    GM -->|Provides| TB
+    GM -->|Provides| TVM
+    GM -->|Provides| CV
+    GM -->|Provides| CVM
     GVM --> GV
     GV -.-> GVM
     GVM --> MCC
@@ -77,8 +82,10 @@ graph LR
     classDef view fill:#ccf,stroke:#333,stroke-width:2px;
     classDef viewModel fill:#cfc,stroke:#333,stroke-width:2px;
     classDef commands fill:#fcf,stroke:#333,stroke-width:2px;
+    classDef central fill:#ff9,stroke:#333,stroke-width:4px;
 
-    class GM,CF,GridMgr,CM,EPM,CRM,SM,TM,EP model;
+    class GM central;
+    class GridMgr,CF,CM,EPM,CRM,SM,TM,EP model;
     class GV,CV,TB view;
     class GVM,TVM,CVM viewModel;
     class ComF,MCC,SOLC,CCC commands;
