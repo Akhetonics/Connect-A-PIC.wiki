@@ -16,9 +16,15 @@ The Model-View-ViewModel (MVVM) pattern is crucial in this project to ensure a c
 The following diagram illustrates the interactions between the MVVM components in our project:
 
 ```mermaid
+## Revised MVVM Architecture Including GameManager's Role
+
+### Overview
+This revised diagram positions the `GameManager` within the View segment of the MVVM architecture, highlighting its role in interfacing directly with Godot's UI elements while maintaining its service-providing functions across the architecture.
+
+### Mermaid Diagram
+```mermaid
 graph TB
     subgraph Model
-        GM[GameManager]
         GridMgr[GridManager]
         CF[ComponentFactory]
         CM[ComponentMover]
@@ -26,7 +32,6 @@ graph TB
         CRM[ComponentRotator]
         SM[SelectionManager]
         TM[TileManager]
-        EP[ExternalPortManager]
     end
 
     subgraph ViewModel
@@ -36,6 +41,7 @@ graph TB
     end
 
     subgraph View
+        GM[GameManager]
         GV[GridView]
         CV[ComponentView]
         TB[ToolBox]
@@ -85,9 +91,10 @@ graph TB
     classDef central fill:#ff9,stroke:#333,stroke-width:4px;
 
     class GM central;
-    class GridMgr,CF,CM,EPM,CRM,SM,TM,EP model;
+    class GridMgr,CF,CM,EPM,CRM,SM,TM model;
     class GV,CV,TB view;
     class GVM,TVM,CVM viewModel;
     class ComF,MCC,SOLC,CCC commands;
+
 
 ```
